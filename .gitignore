@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets : ne jamais commiter de clé API
+.env
+*.env
+application-secret*.yml
+
+# Corpus réels (conditions générales, documents clients) : à garder en local
+corpus/

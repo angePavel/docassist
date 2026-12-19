@@ -1,0 +1,21 @@
+# Démarré automatiquement par Spring Boot (spring-boot-docker-compose) au lancement de l'application.
+services:
+  postgres:
+    # PostgreSQL 17 avec l'extension pgvector (stockage des embeddings pour le RAG)
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: docassist
+      POSTGRES_USER: docassist
+      POSTGRES_PASSWORD: docassist   # mot de passe de développement local uniquement
+    ports:
+      # Port aléatoire côté hôte : aucun conflit avec un PostgreSQL déjà installé.
+      # Spring Boot détecte le port et configure la DataSource tout seul.
+      - "5432"
+    labels:
+      # L'image s'appelle "pgvector/pgvector" : on indique à Spring Boot que c'est un PostgreSQL.
+      org.springframework.boot.service-connection: postgres
+    volumes:
+      - docassist-data:/var/lib/postgresql/data
+
+volumes:
+  docassist-data:

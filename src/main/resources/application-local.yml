@@ -1,0 +1,10 @@
+# Profil "local" : modèle open source servi par Ollama sur votre PC. Aucun coût, aucune donnée ne sort.
+spring:
+  ai:
+    model:
+      chat: ollama
+    ollama:
+      chat:
+        model: qwen3:8b
+        temperature: 0.0
+        think: false

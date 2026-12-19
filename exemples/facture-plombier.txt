@@ -1,0 +1,21 @@
+PLOMBERIE MARTIN & FILS
+12 rue des Artisans - 69003 Lyon
+SIRET : 123 456 789 00021
+
+FACTURE N° F-2026-118
+Date : 12/11/2026
+
+Client : M. Durand (exemple fictif)
+Adresse d'intervention : 8 avenue des Tilleuls - 69006 Lyon
+Référence sinistre assureur : SIN-2026-0042
+
+Désignation                                   Qté     Montant HT
+Recherche de fuite (caméra thermique)          1        180,00 €
+Remplacement canalisation cuivre sous évier    1        420,00 €
+Reprise plâtre et peinture plafond cuisine     1        250,00 €
+
+Total HT : 850,00 €
+TVA 10 % : 85,00 €
+Total TTC : 935,00 €
+
+Règlement à 30 jours. Merci de votre confiance.

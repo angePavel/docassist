@@ -1,0 +1,14 @@
+# Profil "cloud" : Claude via l'API Anthropic. Nécessite la variable d'environnement ANTHROPIC_API_KEY.
+# Pensez à fixer un plafond de dépenses dans la console Anthropic.
+spring:
+  ai:
+    model:
+      chat: anthropic
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          # Modèles moins chers si besoin : claude-sonnet-5-5, claude-haiku-5-5
+          model: claude-opus-5-5
+          max-tokens: 16000
+          # Ne définissez PAS "temperature" : les modèles Claude récents la refusent (erreur 400).

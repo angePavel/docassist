@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: docassist
+  profiles:
+    # "local" = Ollama sur votre PC (gratuit). Lancer avec --spring.profiles.active=cloud pour Claude.
+    default: local
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Pratique pour démarrer. À remplacer par Flyway quand le modèle de données se stabilise.
+      ddl-auto: update
+
+  docker:
+    compose:
+      # Laisse Postgres tourner entre deux redémarrages de l'application.
+      lifecycle-management: start-only
+
+  threads:
+    virtual:
+      # Java 21 : threads virtuels pour les requêtes HTTP et les traitements @Async.
+      enabled: true
+
+  modulith:
+    events:
+      # Si l'application s'arrête pendant une analyse, l'événement est rejoué au redémarrage.
+      republish-outstanding-events-on-restart: true
+
+  ai:
+    retry:
+      # Par défaut : 10 tentatives, délai x5 à chaque fois (plusieurs minutes si le modèle est injoignable).
+      # Ici : 3 tentatives en ~6 s, puis le document passe en ECHEC et peut être relancé.
+      max-attempts: 3
+      backoff:
+        initial-interval: 2s
+        multiplier: 2
+        max-interval: 10s
+    model:
+      # Les embeddings restent calculés en local par Ollama, quel que soit le profil.
+      embedding: ollama
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+          model: bge-m3          # multilingue, bon en français
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1024         # taille des vecteurs produits par bge-m3
+        index-type: hnsw
+        distance-type: cosine-distance
+
+logging:
+  level:
+    # Passez à DEBUG pour voir les prompts envoyés et les réponses reçues (SimpleLoggerAdvisor).
+    org.springframework.ai.chat.client.advisor: INFO
